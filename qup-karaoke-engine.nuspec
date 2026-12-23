@@ -4,7 +4,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>qup-karaoke-engine</id>
-    <version>2.43.2</version>
+    <version>2.44.0</version>
     <title>QUP Karaoke Engine</title>
     <authors>QUP Karaoke</authors>
     <owners>QUPKaraoke</owners>
