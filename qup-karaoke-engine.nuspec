@@ -23,6 +23,8 @@
 - Two players with crossfade, key and tempo change, EQ, and a second-screen lyrics window
 
 Commercial software: 60-day trial with nothing locked, then a $10 one-time license.
+
+QUP installs for one Windows account. Install it from your own Windows account (open PowerShell with "Run as administrator" and approve the prompt), not from a separate administrator account, and uninstall it from that same account.
 ]]></description>
   </metadata>
   <files>

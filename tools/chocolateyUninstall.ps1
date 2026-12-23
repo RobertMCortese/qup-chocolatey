@@ -31,7 +31,11 @@ if ($keys.Count -eq 1) {
     Write-Warning "The uninstaller is still running or didn't finish; check Apps & features for QUP Karaoke Engine."
   }
 } elseif ($keys.Count -eq 0) {
-  Write-Warning "$env:ChocolateyPackageName has already been uninstalled by other means, or it was installed for a different user account."
+  # Refuse, so Chocolatey keeps its record: QUP is per-user, and it may still be installed for another account.
+  throw ("QUP Karaoke Engine isn't installed for this Windows account, so nothing was uninstalled and Chocolatey still lists the package. " +
+    "If QUP was installed from another Windows account, run this uninstall from that account. " +
+    "If you already removed QUP yourself, run: choco uninstall $env:ChocolateyPackageName --skip-powershell " +
+    "(this removes only Chocolatey's record of the package).")
 } else {
   Write-Warning "$($keys.Count) matches found for '$softwareName'; nothing was uninstalled to be safe. Matches:"
   $keys | ForEach-Object { Write-Warning "- $($_.DisplayName)" }
