@@ -19,6 +19,17 @@ if ($keys.Count -eq 1) {
     validExitCodes = @(0)
   }
   Uninstall-ChocolateyPackage @packageArgs
+
+  # An NSIS uninstaller run with /S copies itself to %TEMP% and returns at once; the removal goes on after.
+  # Wait until its uninstall key is gone, so Chocolatey's own auto-uninstaller (which runs after this
+  # script) finds nothing left and doesn't stop to ask "Proceed?".
+  for ($i = 0; $i -lt 60; $i++) {
+    if (-not (Get-UninstallRegistryKey -SoftwareName $softwareName)) { break }
+    Start-Sleep -Seconds 1
+  }
+  if (Get-UninstallRegistryKey -SoftwareName $softwareName) {
+    Write-Warning "The uninstaller is still running or didn't finish; check Apps & features for QUP Karaoke Engine."
+  }
 } elseif ($keys.Count -eq 0) {
   Write-Warning "$env:ChocolateyPackageName has already been uninstalled by other means, or it was installed for a different user account."
 } else {
